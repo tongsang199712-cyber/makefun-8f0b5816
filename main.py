@@ -1,23 +1,24 @@
-"""One polite office microwave rule."""
+"""One polite rule for the office microwave."""
 
 from pathlib import Path
 
 LINE = (
-    "Kindly remove your fish before it achieves sentience and begins "
-    "filing HR complaints against the rest of us."
+    "Please remove your fish promptly, before it gains sentience, "
+    "learns our names, and files an HR complaint against us all."
 )
 MAX_CHARS = 160
 
 
 def main() -> None:
-    assert 0 < len(LINE) <= MAX_CHARS, len(LINE)
-    assert "\n" not in LINE and "\r" not in LINE
+    assert LINE.strip() == LINE, "line must not have surrounding whitespace"
+    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
+    assert len(LINE) <= MAX_CHARS, f"line is {len(LINE)} chars, over {MAX_CHARS}"
 
-    folder = Path("/output") if Path("/output").is_dir() else Path("output")
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(f"{LINE}\n", encoding="utf-8")
+    output_dir = Path("/output") if Path("/output").exists() else Path("output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(f"{LINE} ({len(LINE)}/{MAX_CHARS} chars)")
 
 
 if __name__ == "__main__":
     main()
-    print(LINE)
